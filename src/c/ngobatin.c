@@ -1,7 +1,7 @@
 #include "../header/ngobatin.h"
 
-extern boolean SudahDiagnosis[CAPACITY_QUEUE];
-boolean SudahNgobatin[CAPACITY_QUEUE] = {false};
+extern boolean SudahDiagnosis[MAX_FIELD * 2];
+boolean SudahNgobatin[MAX_FIELD * 2] = {false};
 
 static Ruangan* cariRuanganDokter(RumahSakit *rs, int dokterId) {
     for (int i = 0; i < rs->rows; i++) {

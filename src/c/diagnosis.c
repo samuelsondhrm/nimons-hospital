@@ -1,6 +1,6 @@
 #include "../header/diagnosis.h"
 
-boolean SudahDiagnosis[CAPACITY_QUEUE];
+boolean SudahDiagnosis[MAX_FIELD * 2];
 
 // cari ruangan dari ID dokter
 static Ruangan* cariRuanganDokter(RumahSakit *rs, int dokterId) {
