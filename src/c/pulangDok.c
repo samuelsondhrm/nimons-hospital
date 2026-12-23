@@ -1,5 +1,7 @@
 #include "../header/pulangDok.h"
 
+extern boolean SudahNgobatin[MAX_FIELD * 2];
+
 // Hilangkan karakter newline atau carriage return
 static void strip_newline(char *str) {
     for (int i = 0; str[i]; i++) {
@@ -159,6 +161,7 @@ void bolehPulang(User current_user, Inventory *inv, const ListObat *lObat, const
 
     // Reset status
     SudahDiagnosis[pasienId] = false;
+    SudahNgobatin[pasienId] = false;
     inv->data[idxInv].jumlahobat = 0;
     CreateEmptyStack(perut);
     
