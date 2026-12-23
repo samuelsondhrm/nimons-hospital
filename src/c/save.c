@@ -129,8 +129,8 @@ void simpanConfigTxt(const char *filename, RumahSakit rs, Inventory *invntry) {
                 tempArray[idx++] = val;
             }
             
-            // Cetak dari belakang ke depan untuk mendapatkan urutan yang benar
-            for (int j = idx - 1; j >= 0; j--) {
+            // Cetak dari TOP ke dasar, urutan yang dibaca loadConfig
+            for (int j = 0; j < idx; j++) {
                 fprintf(file, " %d", tempArray[j]);
             }
             fprintf(file, "\n");
