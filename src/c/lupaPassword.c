@@ -58,11 +58,11 @@ void lupaPassword(ListUser *LU) {
 
     // Valid
     printf("Halo ");
-    if (strcmp(LU->users[userIndex].role, "Dokter") == 0) {
+    if (strcmp(LU->users[userIndex].role, "dokter") == 0) {
         printf("Dokter ");
     } 
 
-    else if (strcmp(LU->users[userIndex].role, "Manager") == 0) {
+    else if (strcmp(LU->users[userIndex].role, "manager") == 0) {
         printf("Manager ");
     } 
     
