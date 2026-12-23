@@ -1,5 +1,9 @@
 # Nimons Hospital Management System (NHMS)
 
+A hospital simulation for the terminal, written in C, where patients queue for a check-up and doctors diagnose and treat them.
+
+<p align="center"><img src="doc/preview.gif" alt="One patient in Nimons Hospital: check-up registration, queue, diagnosis by the doctor, medicine and discharge" width="860"></p>
+
 🏥 **Nimons Hospital Management System** is a structured and efficient hospital management application designed to handle patient registration, doctor assignments, medical diagnoses, and drug inventory management for the Nimon community.
 
 ## 📋 Table of Contents
@@ -45,7 +49,7 @@ The system implements various features categorized by user roles (Manager, Docto
 1.  Clone or extract the project folder.
 2.  Navigate to the `src` directory:
     ```bash
-    cd if1210-tubes-2025-k01-e/src
+    cd nimons-hospital/src
     ```
 3.  Build the project using the provided Makefile:
     ```bash
@@ -54,11 +58,11 @@ The system implements various features categorized by user roles (Manager, Docto
     This will compile the source code and generate the `main` executable in the `build` directory.
 
 ## 🏃 How to Run
-Run the executable from the root or `src` directory by providing the data folder name as an argument:
+Run the executable from the `src` directory and give the data folder name as an argument:
 ```bash
-./build/main <folder_name>
+../build/main <folder_name>
 ```
-Example: `./build/main demo` (loads data from `src/data/demo/`).
+Example: `../build/main demo` (loads data from `src/data/demo/`).
 
 ## ⌨️ Available Commands
 | Command | Access | Description |
@@ -88,7 +92,10 @@ Example: `./build/main demo` (loads data from `src/data/demo/`).
 - `doc/`: Full project report and documentation.
 
 ## 👥 Contributors (Group K01-E)
+Course project for IF1210 Algorithm and Programming 1, ITB.
+
 This project was developed by students of Informatics ITB 2024:
+
 | Name | NIM | Main Role |
 | :--- | :--- | :--- |
 | Samuelson Dharmawan Tanuraharja | 13524001 | Map Design, User & Queue Management |
