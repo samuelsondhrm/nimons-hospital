@@ -14,20 +14,23 @@ boolean isPasienSudahAntri(Queue q, int pasienId) {
 }
 
 
+// dokter di sebuah ruangan, NULL jika ID-nya kosong, tidak terdaftar, atau bukan dokter
+static User *dokterRuangan(ListUser *listUser, int dokterId) {
+    for (int k = 0; k < listUser->jumlahuser; k++) {
+        if (listUser->users[k].id == dokterId && strcmp(listUser->users[k].role, "dokter") == 0) return &listUser->users[k];
+    }
+    return NULL;
+}
+
 // tampilkan dokter tersedia dari room.h
-// loop seluruh ruangan di rumah sakit, jika id !- 0, cari dokter di ListUser, print
+// loop seluruh ruangan di rumah sakit, jika ada dokternya, print
 void tampilkanDokterTersedia(ListUser *listUser, RumahSakit *rs) {
     int counter = 1;
     for (int i = 0; i < rs->rows; i++) {
         for (int j = 0; j < rs->cols; j++) {
-            int id = rs->data[i][j].dokterId;
-            if (id != 0) {
-                for (int k = 0; k < listUser->jumlahuser; k++) {
-                    if (listUser->users[k].id == id) {
-                        printf("%d. Dr. %s (Ruangan %c%d)\n", counter++, listUser->users[k].username, 'A' + i, j + 1);
-                        break;
-                    }
-                }
+            User *dokter = dokterRuangan(listUser, rs->data[i][j].dokterId);
+            if (dokter) {
+                printf("%d. Dr. %s (Ruangan %c%d)\n", counter++, dokter->username, 'A' + i, j + 1);
             }
         }
     }
@@ -120,10 +123,16 @@ void DaftarCheckUp(ListUser *listUser, RumahSakit *rs, const char *username) {
     int totalDokter = 0;
     for (int i = 0; i < rs->rows; i++) {
         for (int j = 0; j < rs->cols; j++) {
-            if (rs->data[i][j].dokterId != 0) {
+            if (dokterRuangan(listUser, rs->data[i][j].dokterId)) {
                 totalDokter++;
             }
         }
+    }
+
+    if (totalDokter == 0) {
+        printf("Tidak ada dokter yang tersedia.\n");
+        while (getchar() != '\n');
+        return;
     }
 
     int pilihan;
@@ -141,7 +150,7 @@ void DaftarCheckUp(ListUser *listUser, RumahSakit *rs, const char *username) {
     boolean found = false;
     for (int i = 0; i < rs->rows && !found; i++) {
         for (int j = 0; j < rs->cols && !found; j++) {
-            if (rs->data[i][j].dokterId != 0) {
+            if (dokterRuangan(listUser, rs->data[i][j].dokterId)) {
                 if (current == pilihan) {
                     dokterId = rs->data[i][j].dokterId;
                     rowRuangan = i;
