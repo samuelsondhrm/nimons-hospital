@@ -136,9 +136,11 @@ void DaftarCheckUp(ListUser *listUser, RumahSakit *rs, const char *username) {
     }
 
     int pilihan;
-    do {
+    printf("Pilih dokter yang tersedia (1 - %d): ", totalDokter);
+    while (scanf("%d", &pilihan) != 1 || pilihan < 1 || pilihan > totalDokter) {
+        while (getchar() != '\n');
         printf("Pilih dokter yang tersedia (1 - %d): ", totalDokter);
-    } while (scanf("%d", &pilihan) != 1 || pilihan < 1 || pilihan > totalDokter);
+    }
 
     // flush buffer
     while (getchar() != '\n');
