@@ -1,4 +1,5 @@
 #include "../header/checkUp.h"
+#include "../header/interface.h"
 
 LinkedList pasienCheckUpList;
 
@@ -63,7 +64,7 @@ void DaftarCheckUp(ListUser *listUser, RumahSakit *rs, const char *username) {
     printf("Masukkan suhu tubuh (32.0 - 42.0): ");
     while (scanf("%f", &pasien->suhu_tubuh) != 1 || pasien->suhu_tubuh < 32.0 || pasien->suhu_tubuh > 42.0) {
         printf("Suhu tidak valid. Masukkan ulang: ");
-        while (getchar() != '\n');
+        bersihkan_buffer();
     }
 
     printf("Masukkan tekanan darah (sistolik diastolik): ");
@@ -72,49 +73,49 @@ void DaftarCheckUp(ListUser *listUser, RumahSakit *rs, const char *username) {
         pasien->tekanan_darah_diastolik <= 50 ||
         pasien->tekanan_darah_sistolik < pasien->tekanan_darah_diastolik) {
         printf("Tekanan darah tidak valid. Masukkan ulang (sistolik diastolik): ");
-        while (getchar() != '\n');
+        bersihkan_buffer();
     }
 
     printf("Masukkan detak jantung (61 - 159): ");
     while (scanf("%d", &pasien->detak_jantung) != 1 || pasien->detak_jantung <= 60 || pasien->detak_jantung >= 160) {
         printf("Detak jantung tidak valid. Masukkan ulang: ");
-        while (getchar() != '\n');
+        bersihkan_buffer();
     }
 
     printf("Masukkan saturasi oksigen (80.0 - 100.0): ");
     while (scanf("%f", &pasien->saturasi_oksigen) != 1 || pasien->saturasi_oksigen < 80.0 || pasien->saturasi_oksigen > 100.0) {
         printf("Saturasi oksigen tidak valid. Masukkan ulang: ");
-        while (getchar() != '\n');
+        bersihkan_buffer();
     }
 
     printf("Masukkan kadar gula darah (71 - 139): ");
     while (scanf("%d", &pasien->kadar_gula_darah) != 1 || pasien->kadar_gula_darah <= 70 || pasien->kadar_gula_darah >= 140) {
         printf("Kadar gula tidak valid. Masukkan ulang: ");
-        while (getchar() != '\n');
+        bersihkan_buffer();
     }
 
     printf("Masukkan berat badan (11.0 - 199.0): ");
     while (scanf("%f", &pasien->berat_badan) != 1 || pasien->berat_badan <= 10.0 || pasien->berat_badan >= 200.0) {
         printf("Berat badan tidak valid. Masukkan ulang: ");
-        while (getchar() != '\n');
+        bersihkan_buffer();
     }
 
     printf("Masukkan tinggi badan (51 - 249): ");
     while (scanf("%d", &pasien->tinggi_badan) != 1 || pasien->tinggi_badan <= 50 || pasien->tinggi_badan >= 250) {
         printf("Tinggi badan tidak valid. Masukkan ulang: ");
-        while (getchar() != '\n');
+        bersihkan_buffer();
     }
 
     printf("Masukkan kadar kolesterol (101 - 299): ");
     while (scanf("%d", &pasien->kadar_kolesterol) != 1 || pasien->kadar_kolesterol <= 100 || pasien->kadar_kolesterol >= 300) {
         printf("Kolesterol tidak valid. Masukkan ulang: ");
-        while (getchar() != '\n');
+        bersihkan_buffer();
     }
 
     printf("Masukkan kadar trombosit (101 - 499): ");
     while (scanf("%d", &pasien->trombosit) != 1 || pasien->trombosit <= 100 || pasien->trombosit >= 500) {
         printf("Trombosit tidak valid. Masukkan ulang: ");
-        while (getchar() != '\n');
+        bersihkan_buffer();
     }
 
     // Tampilkan pilihan dokter (user.h & room.h)
@@ -131,19 +132,19 @@ void DaftarCheckUp(ListUser *listUser, RumahSakit *rs, const char *username) {
 
     if (totalDokter == 0) {
         printf("Tidak ada dokter yang tersedia.\n");
-        while (getchar() != '\n');
+        bersihkan_buffer();
         return;
     }
 
     int pilihan;
     printf("Pilih dokter yang tersedia (1 - %d): ", totalDokter);
     while (scanf("%d", &pilihan) != 1 || pilihan < 1 || pilihan > totalDokter) {
-        while (getchar() != '\n');
+        bersihkan_buffer();
         printf("Pilih dokter yang tersedia (1 - %d): ", totalDokter);
     }
 
     // flush buffer
-    while (getchar() != '\n');
+    bersihkan_buffer();
 
 
     // temukan ruangan sesuai pilihan

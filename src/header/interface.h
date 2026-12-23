@@ -33,6 +33,9 @@ void animate_text(const char *text, int delay_ms);
 // Fungsi buat print teks warna, pake kode ANSI (sudah didefine diatas untuk warna warna general)
 void print_color(const char *text, const char *color_code);
 
+// Buang sisa baris input; jika input sudah habis (EOF), program selesai
+void bersihkan_buffer();
+
 // Fungsi untuk print header
 void print_header(User active_user);
 

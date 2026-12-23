@@ -8,6 +8,7 @@
 */
 
 #include "../header/cariuser.h"
+#include <stdlib.h>
 
 void minmaxID(ListUser lUser, int *minID, int *maxID){
     *minID = lUser.users[0].id;
@@ -32,6 +33,7 @@ int getIntInput(const char *prompt, int min, int max) {
             }
         } else {
             printf("Terjadi kesalahan saat membaca input.\n");
+            exit(0); // input habis (EOF)
         }
     }
 }

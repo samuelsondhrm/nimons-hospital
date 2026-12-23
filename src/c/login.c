@@ -1,4 +1,5 @@
 #include "../header/login.h"
+#include "../header/interface.h"
 #include <ctype.h>
 
 
@@ -9,7 +10,7 @@ void login(ListUser *users, User *current_user, boolean *SudahLogin) {
     printf("Username: ");
     scanf("%127s", username);
 
-    while (getchar() != '\n'); // Bersihkan buffer
+    bersihkan_buffer(); // Bersihkan buffer
 
     // Cari user 
     User *user = NULL; // dari ListUser
@@ -28,7 +29,7 @@ void login(ListUser *users, User *current_user, boolean *SudahLogin) {
    while (1) {
         printf("Password: ");
         scanf("%127s", password);
-        while (getchar() != '\n'); // Bersihkan buffer
+        bersihkan_buffer(); // Bersihkan buffer
 
         if (strcmp(user->password, password) == 0) {
             *current_user = *user;
@@ -47,7 +48,7 @@ void login(ListUser *users, User *current_user, boolean *SudahLogin) {
         int pilihan = 0;
         scanf("%d", &pilihan);
 
-        while (getchar() != '\n'); // Bersihkan buffer
+        bersihkan_buffer(); // Bersihkan buffer
 
         if (pilihan == 1) {
             continue;

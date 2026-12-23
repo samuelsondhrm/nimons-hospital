@@ -7,6 +7,7 @@ assignDokter(&rs, &listUser)
 */
 
 #include "../header/tambahdokter.h"
+#include "../header/interface.h"
 
 int idTerkecil(ListUser list) {
     // Anggap jumlah user tidak lebih dari MAX_FIELD
@@ -43,7 +44,7 @@ void tambahDokter(ListUser *lUser) {
     for (int i = 0; i < lUser->jumlahuser; i++) {
         if (strcmp(lUser->users[i].role, "dokter") == 0 && strcmp(lUser->users[i].username, username) == 0) {
             printf("Sudah ada Dokter bernama %s!\n", username);
-            while (getchar() != '\n');
+            bersihkan_buffer();
             return;
         }
     }
@@ -62,7 +63,7 @@ void tambahDokter(ListUser *lUser) {
     lUser->users[lUser->jumlahuser-1] = newUser;
 
     printf("Dokter %s berhasil ditambahkan!\n", username);
-    while (getchar() != '\n');
+    bersihkan_buffer();
 }
 
 void assignDokter(RumahSakit *rs, ListUser *lUser) {
@@ -82,7 +83,7 @@ void assignDokter(RumahSakit *rs, ListUser *lUser) {
 
     if (dokterId == -1) {
         printf("Dokter dengan username %s tidak ditemukan.\n", username);
-        while (getchar() != '\n');
+        bersihkan_buffer();
         return;
     }
 
@@ -94,7 +95,7 @@ void assignDokter(RumahSakit *rs, ListUser *lUser) {
 
     if (row < 0 || row >= rs->rows || col < 0 || col >= rs->cols) {
         printf("Ruangan tidak valid.\n");
-        while (getchar() != '\n');
+        bersihkan_buffer();
         return;
     }
 
@@ -114,7 +115,7 @@ void assignDokter(RumahSakit *rs, ListUser *lUser) {
                     }
                     printf("Silakan cari ruangan lain untuk dokter %s.\n", username);
                 }
-                while (getchar() != '\n');
+                bersihkan_buffer();
                 return;
             }
         }
@@ -126,7 +127,7 @@ void assignDokter(RumahSakit *rs, ListUser *lUser) {
             if (lUser->users[i].id == rs->data[row][col].dokterId) {
                 printf("Dokter %s sudah menempati ruangan %c%d!\n", lUser->users[i].username, row + 'A', col + 1);
                 printf("Silakan cari ruangan lain untuk dokter %s.\n", username);
-                while (getchar() != '\n');
+                bersihkan_buffer();
                 return;
             }
         }
@@ -135,5 +136,5 @@ void assignDokter(RumahSakit *rs, ListUser *lUser) {
     // Assign dokter ke ruangan
     rs->data[row][col].dokterId = dokterId;
     printf("Dokter %s berhasil diassign ke ruangan %c%d!\n", username, row + 'A', col + 1);
-    while (getchar() != '\n');
+    bersihkan_buffer();
 }

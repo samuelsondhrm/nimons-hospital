@@ -149,7 +149,7 @@ int main(int argc, char *argv[]) {
         print_header(cur_user);
         
         animate_text("Enter input > > > ", 100);
-        fgets(ans, MAX_FIELD, stdin);
+        if (!fgets(ans, MAX_FIELD, stdin)) break; // input habis (EOF)
         ans[strcspn(ans, "\n")] = 0;
 
         //kasus khusus untuk LIHAT_RUANGAN
@@ -262,7 +262,7 @@ int main(int argc, char *argv[]) {
             }
         }
         printf("\n(Klik enter untuk lanjut)");
-        while (getchar() != '\n');
+        bersihkan_buffer();
     }
     return 0;
 }

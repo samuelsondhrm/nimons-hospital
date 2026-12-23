@@ -1,4 +1,5 @@
 #include "../header/lupaPassword.h"
+#include "../header/interface.h"
 
 // Run-Length Encoding (case-sensitive)
 void runLengthEncode(const char *input, char *output) {
@@ -29,7 +30,7 @@ void lupaPassword(ListUser *LU) {
 
     printf("Username: ");
     scanf("%127s", username);
-    while (getchar() != '\n'); // Bersihkan buffer
+    bersihkan_buffer(); // Bersihkan buffer
 
     int userIndex = -1;
     for (int i = 0; i < LU->jumlahuser; i++) {
@@ -47,7 +48,7 @@ void lupaPassword(ListUser *LU) {
 
     printf("Kode Unik: ");
     scanf("%127s", kodeUnik);
-    while (getchar() != '\n'); // Bersihkan buffer
+    bersihkan_buffer(); // Bersihkan buffer
 
     runLengthEncode(username, expectedKode);
 
@@ -75,7 +76,7 @@ void lupaPassword(ListUser *LU) {
     char newPassword[MAX_FIELD];
     printf("Password Baru: ");
     scanf("%127s", newPassword);
-    while (getchar() != '\n'); // Bersihkan buffer
+    bersihkan_buffer(); // Bersihkan buffer
 
     strcpy(LU->users[userIndex].password, newPassword);
 }

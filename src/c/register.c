@@ -1,4 +1,5 @@
 #include "../header/register.h"
+#include "../header/interface.h"
 #include <ctype.h>
 
 int compare_case_insensitive(const char* a, const char* b) {
@@ -27,23 +28,23 @@ void register_pasien(ListUser *lUser, User *new_user) {
     // Input username
     printf("masukkan username: \n");
     if (scanf("%127s", username) != 1) {
-        while (getchar() != '\n');
+        bersihkan_buffer();
         return;
     }
 
     if (!is_username_valid(username)) {
         printf("Format username tidak valid.\n");
-        while (getchar() != '\n');
+        bersihkan_buffer();
         return;
     }
 
     // Input password
     printf("masukkan password: \n");
     if (scanf("%127s", password) != 1) {
-        while (getchar() != '\n');
+        bersihkan_buffer();
         return;
     }
-    while (getchar() != '\n');
+    bersihkan_buffer();
 
     // Cek username unik
     for (int i = 0; i < lUser->jumlahuser; i++) {

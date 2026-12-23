@@ -1,4 +1,5 @@
 #include "../header/minumObat.h"
+#include "../header/interface.h"
 
 
 void minumObat(User current_user, Inventory *inv, RumahSakit *rs, ListObat *lObat) {
@@ -30,7 +31,7 @@ void minumObat(User current_user, Inventory *inv, RumahSakit *rs, ListObat *lOba
     printf("\nPilih obat untuk diminum: ");
     int pilihan = 0;
     scanf("%d", &pilihan);
-    while (getchar() != '\n'); // Bersihkan buffer
+    bersihkan_buffer(); // Bersihkan buffer
 
     if (pilihan < 1 || pilihan > inv->data[idxInv].jumlahobat) {
         printf("Pilihan nomor tidak tersedia!\n");

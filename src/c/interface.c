@@ -9,6 +9,14 @@ void clear_screen() {
 #endif
 }
 
+// Buang sisa baris input; jika input sudah habis (EOF), program selesai
+void bersihkan_buffer() {
+    int c;
+    while ((c = getchar()) != '\n') {
+        if (c == EOF) exit(0);
+    }
+}
+
 // Fungsi delay dalam milidetik (cross-platform)
 void sleep_ms(int ms) {
 #ifdef _WIN32
