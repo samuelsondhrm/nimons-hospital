@@ -6,8 +6,6 @@ void login(ListUser *users, User *current_user, boolean *SudahLogin) {
     char username[MAX_FIELD];
     char password[MAX_FIELD];
 
-    *SudahLogin = false;
-
     printf("Username: ");
     scanf("%127s", username);
 
@@ -46,7 +44,7 @@ void login(ListUser *users, User *current_user, boolean *SudahLogin) {
         printf("2. Keluar dari login\n");
         printf("3. Lupa password\n");
         printf("Masukkan pilihan (1/2/3): ");
-        int pilihan;
+        int pilihan = 0;
         scanf("%d", &pilihan);
 
         while (getchar() != '\n'); // Bersihkan buffer

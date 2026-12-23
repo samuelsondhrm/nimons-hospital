@@ -162,7 +162,6 @@ int main(int argc, char *argv[]) {
             switch(selected_option){
                 case 0: print_case("LOGIN", cur_user);
                     login(&accounts, &cur_user, &SudahLogin ); 
-                    SudahLogin = true;
                 break;
                 case 1: print_case("REGISTER", cur_user);
                     User new_user;
