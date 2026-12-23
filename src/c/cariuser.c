@@ -81,6 +81,14 @@ int binarySearchById(User arr[], int n, int id) {
     }
     return -1;
 }
+// Cari di salinan yang terurut ID, karena urutan user mengikuti isi file
+static User *cariById(ListUser *lu, int id) {
+    static User terurut[MAX_FIELD];
+    for (int i = 0; i < lu->jumlahuser; i++) terurut[i] = lu->users[i];
+    sortUsers(terurut, lu->jumlahuser, 1, 1);
+    int idx = binarySearchById(terurut, lu->jumlahuser, id);
+    return idx == -1 ? NULL : &terurut[idx];
+}
 int sequentialSearchByName(User arr[], int n, const char *name) {
     for (int i = 0; i < n; i++) {
         if (strcasecmp(arr[i].username, name) == 0) return i;
@@ -127,12 +135,12 @@ void cariUser(ListUser *lu) {
     minmaxID(*lu, &minID, &maxID);
     if (choice == 1) {
         int id = getIntInput("\n>>> Masukkan nomor ID user: ", minID, maxID);
-        int idx = binarySearchById(lu->users, lu->jumlahuser, id);
-        if (idx == -1) printf("\nTidak ditemukan pengguna dengan ID %d!\n", id);
+        User *user = cariById(lu, id);
+        if (!user) printf("\nTidak ditemukan pengguna dengan ID %d!\n", id);
         else {
             printf("\nMenampilkan pengguna dengan nomor ID %d...\n", id);
             displayHeader(0);
-            displayUser(&lu->users[idx], 0);
+            displayUser(user, 0);
         }
     } else {
         char name[MAX_FIELD];
@@ -171,13 +179,13 @@ void cariPasien(ListUser *lu) {
         }
     } else if (choice == 1) {
         int id = getIntInput("\n>>> Masukkan nomor ID pasien: ", minID, maxID);
-        int idx = binarySearchById(lu->users, lu->jumlahuser, id);
-        if (idx == -1 || strcasecmp(lu->users[idx].role, "pasien") != 0)
+        User *user = cariById(lu, id);
+        if (!user || strcasecmp(user->role, "pasien") != 0)
             printf("\nTidak ditemukan pasien dengan ID %d!\n", id);
         else {
             printf("\nMenampilkan pasien dengan ID %d...\n", id);
             displayHeader(1);
-            displayUser(&lu->users[idx], 1);
+            displayUser(user, 1);
         }
     } else {
         char name[MAX_FIELD];
@@ -199,13 +207,13 @@ void cariDokter(ListUser *lu) {
     minmaxID(*lu, &minID, &maxID);
     if (choice == 1) {
         int id = getIntInput("\n>>> Masukkan nomor ID dokter: ", minID, maxID);
-        int idx = binarySearchById(lu->users, lu->jumlahuser, id);
-        if (idx == -1 || strcasecmp(lu->users[idx].role, "dokter") != 0)
+        User *user = cariById(lu, id);
+        if (!user || strcasecmp(user->role, "dokter") != 0)
             printf("\nTidak ditemukan dokter dengan ID %d!\n", id);
         else {
             printf("\nMenampilkan dokter dengan ID %d...\n", id);
             displayHeader(2);
-            displayUser(&lu->users[idx], 2);
+            displayUser(user, 2);
         }
     } else {
         char name[MAX_FIELD];
