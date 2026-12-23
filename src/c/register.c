@@ -33,6 +33,7 @@ void register_pasien(ListUser *lUser, User *new_user) {
 
     if (!is_username_valid(username)) {
         printf("Format username tidak valid.\n");
+        while (getchar() != '\n');
         return;
     }
 

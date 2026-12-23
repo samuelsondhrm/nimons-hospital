@@ -28,7 +28,8 @@ void lupaPassword(ListUser *LU) {
     char expectedKode[MAX_FIELD];
 
     printf("Username: ");
-    scanf("%s", username);
+    scanf("%127s", username);
+    while (getchar() != '\n'); // Bersihkan buffer
 
     int userIndex = -1;
     for (int i = 0; i < LU->jumlahuser; i++) {
@@ -45,7 +46,8 @@ void lupaPassword(ListUser *LU) {
     }
 
     printf("Kode Unik: ");
-    scanf("%s", kodeUnik);
+    scanf("%127s", kodeUnik);
+    while (getchar() != '\n'); // Bersihkan buffer
 
     runLengthEncode(username, expectedKode);
 
@@ -72,7 +74,8 @@ void lupaPassword(ListUser *LU) {
 
     char newPassword[MAX_FIELD];
     printf("Password Baru: ");
-    scanf("%s", newPassword);
+    scanf("%127s", newPassword);
+    while (getchar() != '\n'); // Bersihkan buffer
 
     strcpy(LU->users[userIndex].password, newPassword);
 }
